@@ -1,0 +1,41 @@
+test_split_file: /data-nas/data/experiments/zhenqing/GEN3C/spatialvideo_test_split.jsonl
+checkpoint_path: /data-nas/data/experiments/zhenqing/DiffSynth-Studio/experiments/20260216_002751_functrl_14Blora_depthcat_mixed_256/step-4000.safetensors
+depth_concat_type: width_wise
+finetune_mode: lora
+video_size: 512
+wan_version: 14B
+
+owner: zhenqing
+task_script: test_spatialvideo.sh
+task_name: spatialvideo-gen3c-infer
+resources:
+  gpus: 1
+  cpu: 22
+  memory: 100Gi
+
+seed: 0
+
+env:
+  image: registry.qunhequnhe.com/mri/lyra:v2
+  sync_mode: git
+  data: "alluxio-alluxio-csi-fuse-pvc:/alluxio"
+  data_dir: /data-nas:/data-nas
+  data_high_dir: /data-high-nas:/data-high-nas
+  sync_source: https://gitlab.qunhequnhe.com/zhenqing/Spatial3DV.git
+  sync_branch: develop
+  gpu_card: 4090D
+  cpu_size: 112
+  selector: user=zhenqing
+
+parallel:
+  jobs: 8
+  task_id: 0
+  exclude:
+  include:
+  workers: 8
+
+
+output:
+  path: /data-nas/data/experiments/zhenqing/GEN3C/results_spatialvideo
+  format: txt
+  overwrite: true

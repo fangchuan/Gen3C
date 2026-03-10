@@ -53,6 +53,12 @@ For any other questions related to the model, please contact Xuanchi, Tianchang 
 ## Installation
 Please follow the "Inference" section in [INSTALL.md](INSTALL.md) to set up your environment.
 
+```
+# Start docker image registry.qunhequnhe.com/mri/lyra:v2;
+pip install --no-deps /data-nas/data/experiments/zhenqing/MoGe/
+pip install /data-nas/data/experiments/zhenqing/utils3d/
+```
+
 ## Inference
 
 ### Download checkpoints

@@ -12,13 +12,17 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-
-import argparse
 import os
+import sys
+sys.path.append(".")
+sys.path.append("..")
+import argparse
+
 import cv2
-from moge.model.v1 import MoGeModel
 import torch
 import numpy as np
+from moge.model.v1 import MoGeModel
+
 from cosmos_predict1.diffusion.inference.inference_utils import (
     add_common_arguments,
     check_input_frames,
@@ -280,7 +284,7 @@ def demo(args):
     frame_buffer_max = pipeline.model.frame_buffer_max
     generator = torch.Generator(device=device).manual_seed(args.seed)
     sample_n_frames = pipeline.model.chunk_size
-    moge_model = MoGeModel.from_pretrained("Ruicheng/moge-vitl").to(device)
+    moge_model = MoGeModel.from_pretrained("/data-nas/models/Ruicheng/moge-vitl/model.pt").to(device)
 
     if args.num_gpus > 1:
         pipeline.model.net.enable_context_parallel(process_group)
@@ -348,6 +352,8 @@ def demo(args):
                 center_depth=1.0,
                 device=device.type,
             )
+            log.info(f"generated_w2cs shape: {generated_w2cs.shape}, generated_intrinsics shape: {generated_intrinsics.shape}")
+            
         except (ValueError, NotImplementedError) as e:
             log.critical(f"Failed to generate trajectory: {e}")
             continue
