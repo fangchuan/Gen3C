@@ -1,7 +1,7 @@
 arena --loglevel info submit pytorch  \
     --toleration 'all' \
     --namespace mri \
-    --name zhenqing-debug-lyra \
+    --name zhenqing-debug-gen3c \
     --gpus 1 \
     --workers 1 \
     --cpu 20 \

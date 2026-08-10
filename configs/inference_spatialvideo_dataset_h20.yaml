@@ -1,4 +1,4 @@
-test_split_file: /data-nas/data/experiments/zhenqing/GEN3C/spatialvideo_test_split.jsonl
+test_split_file: /data-nas/data/experiments/zhenqing/GEN3C/spatialvideo_test_split_v3.jsonl
 checkpoint_path: /data-nas/data/experiments/zhenqing/DiffSynth-Studio/experiments/20260216_002751_functrl_14Blora_depthcat_mixed_256/step-4000.safetensors
 depth_concat_type: width_wise
 finetune_mode: lora
@@ -36,6 +36,6 @@ parallel:
 
 
 output:
-  path: /data-nas/data/experiments/zhenqing/GEN3C/results_spatialvideo
+  path: /data-nas/data/experiments/zhenqing/GEN3C/results_spatialvideo_v3
   format: txt
   overwrite: true

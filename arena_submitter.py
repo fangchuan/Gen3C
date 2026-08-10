@@ -69,9 +69,9 @@ def submit_job(cfg: DictConfig, start: int, end: int, task_id: int) -> None:
     os.system(command)
 
 
-@hydra.main(version_base="1.2", config_path="./configs", config_name="inference_re10k_dataset_h20.yaml")
+@hydra.main(version_base="1.2", config_path="./configs", config_name="inference_spatialvideo_dataset_h20.yaml")
 def main_dispatcher(cfg: DictConfig) -> None:
-    dataset_processed_meta_filepath = "/data-nas/data/experiments/zhenqing/GEN3C/re10k_test_split.jsonl"
+    dataset_processed_meta_filepath = "/data-nas/data/experiments/zhenqing/GEN3C/spatialvideo_test_split_v3.jsonl"
     metadata = pd.read_json(dataset_processed_meta_filepath, lines=True)
     num_rooms = len(metadata)
 
@@ -95,7 +95,7 @@ def main_dispatcher(cfg: DictConfig) -> None:
         "status",
         "GPU_total",
         "GPU_alloc",
-        # "GPU_model",
+        "GPU_model",
     ]
     nodes_df = pd.DataFrame(lines, columns=column_names)
     # convert column type from string to int

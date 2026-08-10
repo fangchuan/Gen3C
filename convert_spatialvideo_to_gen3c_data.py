@@ -23,8 +23,10 @@ def read_prompts_from_file(prompt_file: str) -> List[Dict[str, str]]:
     return prompts
 
 if __name__ == "__main__":
-    spatialvideo_test_split_file = "/data-nas/data/dataset/open_source/RealEstate10K/DFoT_processed_data/datasets/real-estate-10k/test_256_150/process_re10k_wan_vace_data/metadata_wan_funcontrol_captioned.csv"
-    output_jsonl_file = "/data-nas/data/experiments/zhenqing/GEN3C/re10k_test_split.jsonl"
+    # spatialvideo_test_split_file = "/data-nas/data/dataset/open_source/RealEstate10K/DFoT_processed_data/datasets/real-estate-10k/test_256_150/process_re10k_wan_vace_data/metadata_wan_funcontrol_captioned.csv"
+    # spatialvideo_test_split_file = "/data-nas/data/dataset/open_source/DL3DV-10K/benchmark_140_process_dl3dv_wan_vace_data/metadata_wan_funcontrol_captioned.csv"
+    spatialvideo_test_split_file = "/data-nas/data/dataset/qunhe/SpatialVideo/test_v3/process_wan_vace_data/metadata_wan_funcontrol_captioned.csv"
+    output_jsonl_file = "/data-nas/data/experiments/zhenqing/GEN3C/spatialvideo_test_split_v3.jsonl"
     
     # Read the spatial video test data
     df = pd.read_csv(spatialvideo_test_split_file)

@@ -15,6 +15,7 @@
 import os
 import argparse
 from datetime import datetime
+import time
 
 import cv2
 import torch
@@ -102,9 +103,6 @@ def load_camera_poses(cameras_filepath: str, target_n: int,
         q = trimesh.transformations.unit_vector(q)
         R = trimesh.transformations.quaternion_matrix(q)[:3, :3]
         scaled_c2w[:3, :3] = R
-
-        # if src_convention == "opengl":
-        #     scaled_c2w = opengl_c2w_to_opencv_c2w(scaled_c2w)
 
         metric_c2w_poses.append(scaled_c2w)
 
@@ -414,6 +412,7 @@ def demo(args):
     prompts_to_process = prompts[args.start_index:args.end_index] if args.end_index != -1 else prompts[args.start_index:]
     log.info(f"Processing prompts from index {args.start_index} to {args.end_index if args.end_index != -1 else 'end'} (total {len(prompts_to_process)} prompts)")
     for i, input_dict in enumerate(prompts_to_process):
+        begin_tms = time.time()
         current_prompt = input_dict.get("prompt", None)
         if current_prompt is None and args.disable_prompt_upsampler:
             log.critical("Prompt is missing, skipping world generation.")
@@ -563,6 +562,10 @@ def demo(args):
             video_new, prompt = generated_output
             video = np.concatenate([video, video_new[1:]], axis=0)
 
+        end_tms = time.time()
+        infer_tms = begin_tms - end_tms
+        print(f"Stage 1 took {infer_tms:.2f} seconds. Peak memory: {torch.cuda.max_memory_allocated() / 1024**3:.3f} GB")
+        
         # Final video processing
         final_video_to_save = video
         final_width = args.width
